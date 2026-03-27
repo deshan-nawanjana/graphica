@@ -1,3 +1,6 @@
+// get base url
+const baseURL = new URL(import.meta.url).origin + "/graphica"
+
 // preload elements
 const splash = document.querySelector(".splash")
 const splashText = document.querySelector(".splash-loading")
@@ -43,7 +46,7 @@ export const preload = input => {
       // print loading text
       await printLoader(path)
       // load template
-      const template = await fetch(`./assets/${path}.html`)
+      const template = await fetch(`${baseURL}/assets/${path}.html`)
         .then(resp => resp.text())
       // find layout target
       const target = document.querySelector(`[data-path="${path}"]`)
@@ -57,7 +60,7 @@ export const preload = input => {
     }
     // load default artwork
     await printLoader("templates/default")
-    const artwork = await fetch(`./assets/${input.artwork}`)
+    const artwork = await fetch(`${baseURL}/assets/${input.artwork}`)
       .then(resp => resp.blob())
     // remove splash screen
     splash.setAttribute("data-loaded", "")
